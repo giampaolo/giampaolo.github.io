@@ -85,9 +85,9 @@ How to install free-threaded psutil
 
 You can now install psutil for free-threaded Python directly via ``pip``:
 
-.. code-block:: bash
+.. code-block:: console
 
-   pip install psutil --only-binary=:all:
+   $ pip install psutil --only-binary=:all:
 
 This ensures you get the pre-compiled wheels without triggering a source build.
 

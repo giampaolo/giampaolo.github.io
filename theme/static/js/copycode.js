@@ -7,9 +7,25 @@ const COPY_ICON =
 const DONE_ICON =
     '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+// console blocks: copy the commands, not the "$ " prompts or output
+function codeText(pre) {
+    const clone = pre.cloneNode(true);
+    for (const el of clone.querySelectorAll(".gp, .go")) {
+        const next = el.nextSibling;
+        if (
+            el.classList.contains("go") && next &&
+            next.nodeType === Node.TEXT_NODE
+        ) {
+            next.textContent = next.textContent.replace(/^\n/, "");
+        }
+        el.remove();
+    }
+    return clone.textContent;
+}
+
 async function copyCode(button, pre) {
     try {
-        await navigator.clipboard.writeText(pre.innerText);
+        await navigator.clipboard.writeText(codeText(pre));
     }
     catch (e) {
         console.warn("can't copy to clipboard", e);

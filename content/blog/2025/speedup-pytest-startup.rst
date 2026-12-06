@@ -172,9 +172,9 @@ this, I implemented the following solution in ``psutil/tests/__init__.py``:
 With this in place the warning disappears when running tests serially. To run
 tests in parallel, we'll manually enable ``xdist``:
 
-.. code-block:: bash
+.. code-block:: console
 
-   python3 -m pytest -p xdist -n auto --dist loadgroup
+   $ python3 -m pytest -p xdist -n auto --dist loadgroup
 
 Optimizing test collection time
 -------------------------------

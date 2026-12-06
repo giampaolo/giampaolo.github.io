@@ -67,7 +67,7 @@ Improved procinfo.py
 is my kitchen-sink demo script. I taught it a bunch of new tricks, so it now
 dumps pretty much everything psutil knows about a process:
 
-.. code-block:: none
+.. code-block:: console
 
     $ python scripts/procinfo.py
     pid           4600

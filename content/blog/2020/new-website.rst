@@ -54,17 +54,17 @@ pages. This is what I do when I have to create a new blog post:
 
 * commit it:
 
-.. code-block:: text
+.. code-block:: console
 
-    git add content/blog/2020/new-blog-post.rst
-    git ci -am "new blog post"
-    git push
+    $ git add content/blog/2020/new-blog-post.rst
+    $ git ci -am "new blog post"
+    $ git push
 
 * publish it:
 
-.. code-block:: text
+.. code-block:: console
 
-    make github
+    $ make github
 
 Within a minute or so, GitHub will automatically serve
 `gmpy.dev <https://gmpy.dev/>`__ with the updated content. And this is why I

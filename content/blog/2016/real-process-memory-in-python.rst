@@ -55,9 +55,9 @@ it is possible to implement a tool like :src:`scripts/procsmem.py`, similar to
 processes sorted by :field:`uss`. It's interesting to see how :field:`rss`
 differs from :field:`uss`:
 
-.. code-block:: none
+.. code-block:: console
 
-    ~/svn/psutil$ ./scripts/procsmem.py
+    $ ./scripts/procsmem.py
     PID     User    Cmdline                            USS     PSS    Swap     RSS
     ==============================================================================
     ...
