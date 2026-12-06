@@ -35,11 +35,8 @@ clean:  ## Remove build files
 		.pytest_cache \
 		.ruff_cache/
 
-install-sysdeps:  ## Install system deps
+install:  ## Install python deps into .venv
 	test -x $(DPRINT) || curl -fsSL https://dprint.dev/install.sh | sh
-	$(DPRINT) --version
-
-install-pydeps:  ## Install python deps into .venv
 	uv sync
 
 upgrade-pydeps:  ## Upgrade python deps and uv.lock to the latest versions
