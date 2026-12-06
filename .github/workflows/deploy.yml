@@ -29,8 +29,6 @@ jobs:
 
       - name: Install pydeps
         run: make install-pydeps
-        env:
-          PIP: uv pip
 
       - name: Build site
         run: make build-prod

@@ -3,7 +3,6 @@ VENV=$(BASEDIR)/.venv
 export PATH:=$(VENV)/bin:$(PATH)
 
 PYTHON?=python3
-PIP?=$(PYTHON) -m pip
 PELICAN?=pelican
 PELICANOPTS=
 
@@ -41,8 +40,7 @@ install-sysdeps:  ## Install system deps
 	$(DPRINT) --version
 
 install-pydeps:  ## Install python deps into .venv
-	test -d $(VENV) || python3 -m venv --upgrade-deps $(VENV)
-	$(PIP) install --group dev
+	uv sync
 
 install-git-hooks:  ## Install the git pre-commit hook, which rejects badly formatted commits.
 	ln -sf ../../scripts/git_pre_commit.sh .git/hooks/pre-commit

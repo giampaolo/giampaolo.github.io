@@ -1,3 +1,8 @@
+[project]
+name = "gmpy.dev"
+version = "1"
+requires-python = ">=3.14"
+
 [dependency-groups]
 dev = [
     "black==26.10.1",
@@ -12,8 +17,11 @@ dev = [
     "weasyprint",
 ]
 
+[tool.uv]
+package = false
+
 [tool.black]
-target-version = ["py315"]
+target-version = ["py312"]
 line-length = 79
 preview = true
 enable-unstable-feature = ["hug_parens_with_braces_and_square_brackets", "string_processing", "wrap_long_dict_values_in_parens"]
