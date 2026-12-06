@@ -7,6 +7,7 @@ deploys it to GitHub Pages. No generated HTML is stored in the repo.
 
 ```bash
 make install-pydeps
+make upgrade-pydeps
 make autoreload            # serve on http://127.0.0.1:8000
 make create-blogpost-rst   # new post template (RST)
 make create-blogpost-md    # new post template (Markdown)

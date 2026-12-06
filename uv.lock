@@ -287,8 +287,8 @@ woff = [
 ]
 
 [[package]]
-name = "giampaolo-github-io"
-version = "0"
+name = "gmpy-dev"
+version = "1"
 source = { virtual = "." }
 
 [package.dev-dependencies]

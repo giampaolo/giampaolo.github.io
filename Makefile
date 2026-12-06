@@ -42,6 +42,9 @@ install-sysdeps:  ## Install system deps
 install-pydeps:  ## Install python deps into .venv
 	uv sync
 
+upgrade-pydeps:  ## Upgrade python deps and uv.lock to the latest versions
+	uv sync --upgrade
+
 install-git-hooks:  ## Install the git pre-commit hook, which rejects badly formatted commits.
 	ln -sf ../../scripts/git_pre_commit.sh .git/hooks/pre-commit
 
