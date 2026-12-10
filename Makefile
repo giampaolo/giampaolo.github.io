@@ -35,7 +35,7 @@ clean:  ## Remove build files
 		.pytest_cache \
 		.ruff_cache/
 
-install:  ## Install python deps into .venv
+venv:  ## Install python deps into .venv
 	test -x $(DPRINT) || curl -fsSL https://dprint.dev/install.sh | sh
 	uv sync
 

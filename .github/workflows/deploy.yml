@@ -28,7 +28,7 @@ jobs:
           activate-environment: true
 
       - name: Install pydeps
-        run: make install-pydeps
+        run: make venv
 
       - name: Build site
         run: make build-prod
