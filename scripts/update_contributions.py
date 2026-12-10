@@ -2,7 +2,7 @@
 
 """Regenerate content/contributions.rst, the page listing the pull
 requests I made to other people's projects. Data comes from the
-GitHub search API, using the token in ~/.github.api.key.
+GitHub search API, using the token in ~/.keys/github.api.key.
 
 Run it via `make update-contributions`.
 """
@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 
 USER = "giampaolo"
-TOKEN_FILE = os.path.expanduser("~/.github.api.key")
+TOKEN_FILE = os.path.expanduser("~/.keys/github.api.key")
 OUTPUT = os.path.join("content", "contributions.rst")
 
 # hand-picked, anything not listed here is rendered as minor
