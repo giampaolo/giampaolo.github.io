@@ -26,14 +26,32 @@ ifeq ($(RELATIVE), 1)
 	PELICANOPTS += --relative-urls
 endif
 
-clean:  ## Remove build files
-	rm -rf $(OUTPUTDIR)
-	@rm -rfv `find . \
-		-type d -name __pycache__ \
-		-o -type f -name \*.pyc`
-	@rm -rfv \
+clean:  ## Remove build and temp files.
+	@# generic
+	@rm -rfv -- \
+		*.egg-info \
+		.coverage \
 		.pytest_cache \
-		.ruff_cache/
+		.ruff_cache/ \
+		build/ \
+		dist/ \
+		docs/_build/ \
+		htmlcov/ \
+		pytest-cache-files* \
+		wheelhouse
+	@find . -path './.*' -prune -o \( \
+		-type d -name __pycache__ \
+		-o -type f \( \
+			-name '*.bak' \
+			-o -name '*.orig' \
+			-o -name '*.pyd' \
+			-o -name '*.rej' \
+			-o -name '*.so' \
+			-o -name '*~' \
+		\) \
+	\) -prune -exec rm -rfv -- {} +
+	@# giampaolo.github.io specific
+	@rm -rfv -- $(OUTPUTDIR)
 
 venv:  ## Install python deps into .venv
 	test -x $(DPRINT) || curl -fsSL https://dprint.dev/install.sh | sh
@@ -68,7 +86,7 @@ update-inventories:  ## Refresh the Sphinx inventories used by RST roles.
 	@curl -sSfL -o plugins/inventories/psutil.inv https://psutil.io/objects.inv
 	@curl -sSfL -o plugins/inventories/python.inv https://docs.python.org/3/objects.inv
 
-.PHONY: resume
+.PHONY: clean resume
 resume:  ## Build resume HTML into resume/_build/ and open it.
 	$(PYTHON) resume/build.py
 	xdg-open resume/_build/resume.html >/dev/null 2>&1 &
